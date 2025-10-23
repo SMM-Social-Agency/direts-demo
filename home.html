@@ -1,0 +1,1116 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DIRETS - Federazione Nazionale Dirigenti e Direttivi</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-blue: #003366;
+            --secondary-blue: #0066cc;
+            --accent-blue: #4A90E2;
+            --accent-orange: #FF6B35;
+            --light-gray: #f5f5f5;
+            --dark-gray: #333;
+            --white: #ffffff;
+            --text-color: #333;
+            --border-color: #e0e0e0;
+            
+            --font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            --shadow-sm: 0 2px 4px rgba(0,0,0,0.1);
+            --shadow-md: 0 4px 8px rgba(0,0,0,0.15);
+            --border-radius: 8px;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-family);
+            line-height: 1.6;
+            color: var(--text-color);
+            font-size: 16px;
+        }
+
+        a {
+            color: var(--secondary-blue);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        a:hover {
+            color: var(--accent-orange);
+        }
+
+        a:focus {
+            outline: 3px solid var(--accent-orange);
+            outline-offset: 2px;
+        }
+
+        .skip-link {
+            position: absolute;
+            top: -40px;
+            left: 6px;
+            background: var(--primary-blue);
+            color: white;
+            padding: 8px;
+            text-decoration: none;
+            z-index: 100;
+        }
+
+        .skip-link:focus {
+            top: 6px;
+        }
+
+        /* Header */
+        .header {
+            background: var(--white);
+            box-shadow: var(--shadow-sm);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 80px;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--primary-blue);
+            text-decoration: none;
+        }
+
+        .logo:hover {
+            color: var(--secondary-blue);
+        }
+
+        .nav {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .nav a {
+            font-weight: 500;
+            transition: var(--transition);
+            padding: 10px 5px;
+        }
+
+        .nav a:hover {
+            color: var(--accent-orange);
+        }
+
+        .cta-header {
+            background: var(--accent-orange);
+            color: white;
+            padding: 12px 24px;
+            border-radius: var(--border-radius);
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .cta-header:hover {
+            background: #e55a2b;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* Mobile menu */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--primary-blue);
+        }
+
+        .mobile-nav {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: var(--white);
+            box-shadow: var(--shadow-md);
+            flex-direction: column;
+            padding: 20px;
+        }
+
+        .mobile-nav.active {
+            display: flex;
+        }
+
+        .mobile-nav a {
+            padding: 15px 0;
+            border-bottom: 1px solid var(--border-color);
+            font-weight: 500;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--secondary-blue) 100%);
+            color: white;
+            padding: 100px 20px;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" fill="none"><rect width="1200" height="400" fill="url(%23gradient)"/><defs><pattern id="dots" x="0" y="0" width="40" height="40" patternUnits="userSpaceOnUse"><circle cx="20" cy="20" r="2" fill="white" opacity="0.1"/></pattern><linearGradient id="gradient"><stop offset="0%" stop-color="%23003366"/><stop offset="100%" stop-color="%230066cc"/></linearGradient></defs><rect width="100%" height="100%" fill="url(%23dots)"/></svg>') center/cover;
+            opacity: 0.1;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero-subtitle {
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            opacity: 0.9;
+            font-weight: 500;
+        }
+
+        .hero-text {
+            font-size: 1.1rem;
+            margin-bottom: 40px;
+            opacity: 0.8;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-ctas {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 15px 30px;
+            border-radius: var(--border-radius);
+            font-weight: 600;
+            text-decoration: none;
+            transition: var(--transition);
+            cursor: pointer;
+            border: none;
+            font-size: 16px;
+        }
+
+        .btn-primary {
+            background: var(--accent-orange);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #e55a2b;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-secondary:hover {
+            background: white;
+            color: var(--primary-blue);
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        /* News Section */
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .news-card {
+            background: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-sm);
+            overflow: hidden;
+            transition: var(--transition);
+            border: 1px solid var(--border-color);
+        }
+
+        .news-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .news-card-image {
+            height: 200px;
+            background: linear-gradient(45deg, var(--accent-blue), var(--secondary-blue));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+        }
+
+        .news-card-content {
+            padding: 25px;
+        }
+
+        .news-category {
+            background: var(--accent-orange);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+
+        .news-date {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+        }
+
+        .news-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--primary-blue);
+            margin-bottom: 10px;
+        }
+
+        .news-abstract {
+            color: #666;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+
+        .news-link {
+            color: var(--secondary-blue);
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        /* About Section */
+        .about {
+            background: var(--light-gray);
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-text {
+            font-size: 1.1rem;
+            line-height: 1.7;
+            margin-bottom: 30px;
+        }
+
+        .about-image {
+            height: 300px;
+            background: linear-gradient(45deg, var(--primary-blue), var(--accent-blue));
+            border-radius: var(--border-radius);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 4rem;
+        }
+
+        /* Services Section */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background: white;
+            padding: 40px 25px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-sm);
+            text-align: center;
+            transition: var(--transition);
+            border: 1px solid var(--border-color);
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .service-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--primary-blue);
+            margin-bottom: 15px;
+        }
+
+        .service-description {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* Statistics Section */
+        .stats {
+            background: var(--primary-blue);
+            color: white;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--accent-orange);
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            margin-top: 10px;
+        }
+
+        /* Events Section */
+        .events {
+            background: var(--light-gray);
+        }
+
+        .events-list {
+            display: grid;
+            gap: 20px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .event-item {
+            background: white;
+            padding: 25px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            border: 1px solid var(--border-color);
+        }
+
+        .event-date {
+            background: var(--accent-orange);
+            color: white;
+            padding: 15px;
+            border-radius: var(--border-radius);
+            text-align: center;
+            min-width: 100px;
+            font-weight: 600;
+        }
+
+        .event-details h4 {
+            color: var(--primary-blue);
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+        }
+
+        .event-location {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        /* Documents Section */
+        .documents-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .document-item {
+            background: white;
+            padding: 20px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            transition: var(--transition);
+            border: 1px solid var(--border-color);
+        }
+
+        .document-item:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .document-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--accent-blue);
+            border-radius: var(--border-radius);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+        }
+
+        .document-info h4 {
+            color: var(--primary-blue);
+            font-size: 1rem;
+            margin-bottom: 5px;
+        }
+
+        .document-size {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        /* CTA Final Section */
+        .cta-final {
+            background: linear-gradient(135deg, var(--accent-orange) 0%, #e55a2b 100%);
+            color: white;
+            text-align: center;
+            padding: 80px 20px;
+        }
+
+        .cta-final h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        .cta-final p {
+            font-size: 1.2rem;
+            margin-bottom: 40px;
+            opacity: 0.9;
+        }
+
+        .btn-cta-large {
+            background: white;
+            color: var(--accent-orange);
+            padding: 20px 40px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            border-radius: var(--border-radius);
+            display: inline-block;
+            transition: var(--transition);
+        }
+
+        .btn-cta-large:hover {
+            background: var(--light-gray);
+            color: var(--accent-orange);
+            transform: translateY(-3px);
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--primary-blue);
+            color: white;
+            padding: 60px 0 20px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-section h4 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: var(--accent-orange);
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-section ul li a {
+            color: rgba(255, 255, 255, 0.8);
+            transition: var(--transition);
+        }
+
+        .footer-section ul li a:hover {
+            color: var(--accent-orange);
+        }
+
+        .footer-contact p {
+            margin-bottom: 10px;
+            opacity: 0.8;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background: var(--accent-orange);
+            color: white;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 20px;
+            text-align: center;
+            opacity: 0.6;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1.2rem;
+            }
+
+            .hero-ctas {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .news-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .event-item {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .documents-list {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .social-links {
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero {
+                padding: 60px 20px;
+            }
+
+            .section {
+                padding: 60px 0;
+            }
+        }
+
+        /* Smooth scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Focus styles for accessibility */
+        button:focus,
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: 3px solid var(--accent-orange);
+            outline-offset: 2px;
+        }
+    </style>
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Salta al contenuto principale</a>
+    
+    <!-- Header -->
+    <header class="header">
+        <div class="header-container">
+            <a href="#" class="logo">DIRETS</a>
+            <nav class="nav">
+                <a href="#home">Home</a>
+                <a href="#chi-siamo">Chi Siamo</a>
+                <a href="#news">News</a>
+                <a href="#documenti">Documenti</a>
+                <a href="#eventi">Eventi</a>
+                <a href="#area-riservata">Area Riservata</a>
+                <a href="#contatti">Contatti</a>
+                <a href="#iscriviti" class="cta-header">Iscriviti</a>
+            </nav>
+            <button class="mobile-menu-btn" aria-label="Menu di navigazione" onclick="toggleMobileMenu()">
+                ☰
+            </button>
+            <nav class="mobile-nav" id="mobile-nav">
+                <a href="#home" onclick="closeMobileMenu()">Home</a>
+                <a href="#chi-siamo" onclick="closeMobileMenu()">Chi Siamo</a>
+                <a href="#news" onclick="closeMobileMenu()">News</a>
+                <a href="#documenti" onclick="closeMobileMenu()">Documenti</a>
+                <a href="#eventi" onclick="closeMobileMenu()">Eventi</a>
+                <a href="#area-riservata" onclick="closeMobileMenu()">Area Riservata</a>
+                <a href="#contatti" onclick="closeMobileMenu()">Contatti</a>
+                <a href="#iscriviti" class="cta-header" onclick="closeMobileMenu()">Iscriviti</a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main-content">
+        <!-- Hero Section -->
+        <section id="home" class="hero">
+            <div class="hero-content">
+                <h1>DIRETS - Federazione Nazionale Dirigenti e Direttivi</h1>
+                <p class="hero-subtitle">Rappresentiamo i dirigenti degli Enti Territoriali e della Sanità</p>
+                <p class="hero-text">Contratti, tutela, formazione e rappresentanza per dirigenti PA. La nostra mission è garantire diritti, promuovere crescita professionale e assicurare rappresentanza autorevole.</p>
+                <div class="hero-ctas">
+                    <a href="#chi-siamo" class="btn btn-primary">Scopri di più</a>
+                    <a href="#iscriviti" class="btn btn-secondary">Iscriviti ora</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- News Section -->
+        <section id="news" class="section">
+            <div class="container">
+                <h2 class="section-title">Ultime Notizie</h2>
+                <div class="news-grid">
+                    <article class="news-card">
+                        <div class="news-card-image">📋</div>
+                        <div class="news-card-content">
+                            <span class="news-category">Ultime Notizie</span>
+                            <p class="news-date">9 Ottobre 2025</p>
+                            <h3 class="news-title">CCNL 2022-2024: Prima riunione in ARAN</h3>
+                            <p class="news-abstract">Stanziati 90 milioni di euro con aumenti medi di 429€ mensili. Prima riunione per il rinnovo contrattuale dei dirigenti PA.</p>
+                            <a href="#" class="news-link">Leggi tutto →</a>
+                        </div>
+                    </article>
+                    
+                    <article class="news-card">
+                        <div class="news-card-image">📰</div>
+                        <div class="news-card-content">
+                            <span class="news-category">Notiziario</span>
+                            <p class="news-date">2 Ottobre 2025</p>
+                            <h3 class="news-title">La dirigenza delle Funzioni Locali - Notiziario n.24</h3>
+                            <p class="news-abstract">Persone e procedure: le direttrici del cambiamento della PA. Analisi e prospettive.</p>
+                            <a href="#" class="news-link">Leggi tutto →</a>
+                        </div>
+                    </article>
+                    
+                    <article class="news-card">
+                        <div class="news-card-image">💼</div>
+                        <div class="news-card-content">
+                            <span class="news-category">Contratti</span>
+                            <p class="news-date">15 Settembre 2025</p>
+                            <h3 class="news-title">Prospettive CCNL 2025-2027</h3>
+                            <p class="news-abstract">Governo stanzia 10 miliardi di euro per il prossimo rinnovo contrattuale.</p>
+                            <a href="#" class="news-link">Leggi tutto →</a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="chi-siamo" class="section about">
+            <div class="container">
+                <h2 class="section-title">Chi Siamo</h2>
+                <div class="about-content">
+                    <div>
+                        <p class="about-text">DIRETS nasce dalla fusione di DIREL e DIRER-SIDIRSS nel 2024. Rappresentiamo oltre il 40% dei dirigenti della Pubblica Amministrazione locale e sanitaria. La nostra mission è tutelare i diritti, promuovere la formazione e garantire rappresentanza autorevole.</p>
+                        <p class="about-text">Con una presenza capillare sul territorio nazionale, operiamo per il miglioramento delle condizioni lavorative, la valorizzazione professionale e l'innovazione nella gestione della cosa pubblica.</p>
+                        <a href="#" class="btn btn-primary">La nostra storia</a>
+                    </div>
+                    <div class="about-image">
+                        🏛️
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section class="section">
+            <div class="container">
+                <h2 class="section-title">I Nostri Servizi</h2>
+                <div class="services-grid">
+                    <div class="service-card">
+                        <span class="service-icon">⚖️</span>
+                        <h3 class="service-title">Contratti e Tutela</h3>
+                        <p class="service-description">Rappresentanza sindacale, negoziazione contratti collettivi e tutela legale per dirigenti PA</p>
+                    </div>
+                    
+                    <div class="service-card">
+                        <span class="service-icon">📚</span>
+                        <h3 class="service-title">Formazione Continua</h3>
+                        <p class="service-description">Corsi, webinar e aggiornamenti professionali per dirigenti e direttivi</p>
+                    </div>
+                    
+                    <div class="service-card">
+                        <span class="service-icon">📄</span>
+                        <h3 class="service-title">Documenti e Circolari</h3>
+                        <p class="service-description">Accesso a CCNL, regolamenti, circolari e documentazione aggiornata</p>
+                    </div>
+                    
+                    <div class="service-card">
+                        <span class="service-icon">🔐</span>
+                        <h3 class="service-title">Area Riservata Soci</h3>
+                        <p class="service-description">Servizi esclusivi, consulenza dedicata e networking per iscritti DIRETS</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Statistics Section -->
+        <section class="section stats">
+            <div class="container">
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <span class="stat-number">40%+</span>
+                        <p class="stat-label">Rappresentanza Dirigenti PA</p>
+                    </div>
+                    
+                    <div class="stat-item">
+                        <span class="stat-number">90M€</span>
+                        <p class="stat-label">Risorse CCNL 2022-2024</p>
+                    </div>
+                    
+                    <div class="stat-item">
+                        <span class="stat-number">429€</span>
+                        <p class="stat-label">Aumento Medio Mensile</p>
+                    </div>
+                    
+                    <div class="stat-item">
+                        <span class="stat-number">10.000+</span>
+                        <p class="stat-label">Dirigenti Rappresentati</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Events Section -->
+        <section id="eventi" class="section events">
+            <div class="container">
+                <h2 class="section-title">Prossimi Eventi</h2>
+                <div class="events-list">
+                    <div class="event-item">
+                        <div class="event-date">
+                            <div>28</div>
+                            <div>OTT</div>
+                        </div>
+                        <div class="event-details">
+                            <h4>Secondo incontro ARAN</h4>
+                            <p class="event-location">📍 Roma - Sede ARAN • 10:30</p>
+                        </div>
+                    </div>
+                    
+                    <div class="event-item">
+                        <div class="event-date">
+                            <div>15</div>
+                            <div>NOV</div>
+                        </div>
+                        <div class="event-details">
+                            <h4>Webinar Accessibilità Digitale</h4>
+                            <p class="event-location">💻 Online • 15:00</p>
+                        </div>
+                    </div>
+                    
+                    <div class="event-item">
+                        <div class="event-date">
+                            <div>30</div>
+                            <div>NOV</div>
+                        </div>
+                        <div class="event-details">
+                            <h4>Assemblea Nazionale DIRETS</h4>
+                            <p class="event-location">📍 Roma • 9:00</p>
+                        </div>
+                    </div>
+                </div>
+                <div style="text-align: center; margin-top: 40px;">
+                    <a href="#" class="btn btn-primary">Calendario completo</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Documents Section -->
+        <section id="documenti" class="section">
+            <div class="container">
+                <h2 class="section-title">Documenti Recenti</h2>
+                <div class="documents-list">
+                    <a href="#" class="document-item">
+                        <div class="document-icon">📄</div>
+                        <div class="document-info">
+                            <h4>CCNL 2022-2024 - Testo integrale</h4>
+                            <p class="document-size">PDF • 2.4 MB</p>
+                        </div>
+                    </a>
+                    
+                    <a href="#" class="document-item">
+                        <div class="document-icon">📰</div>
+                        <div class="document-info">
+                            <h4>Notiziario DIRETS n.24</h4>
+                            <p class="document-size">PDF • 1.8 MB</p>
+                        </div>
+                    </a>
+                    
+                    <a href="#" class="document-item">
+                        <div class="document-icon">📋</div>
+                        <div class="document-info">
+                            <h4>Statuto Federazione</h4>
+                            <p class="document-size">PDF • 0.9 MB</p>
+                        </div>
+                    </a>
+                    
+                    <a href="#" class="document-item">
+                        <div class="document-icon">💼</div>
+                        <div class="document-info">
+                            <h4>Proposte DIRETS per il rinnovo</h4>
+                            <p class="document-size">PDF • 1.2 MB</p>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Final Section -->
+        <section id="iscriviti" class="cta-final">
+            <div class="container">
+                <h2>Diventa Socio DIRETS</h2>
+                <p>Unisciti alla federazione che rappresenta i dirigenti PA</p>
+                <a href="#" class="btn-cta-large" onclick="alert('Modulo di iscrizione in arrivo!')">Iscriviti ora</a>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer id="contatti" class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>DIRETS</h4>
+                    <p>Federazione Nazionale Dirigenti e Direttivi - Enti Territoriali e Sanità</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="LinkedIn">💼</a>
+                        <a href="#" aria-label="Facebook">📘</a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Chi Siamo</h4>
+                    <ul>
+                        <li><a href="#">Storia</a></li>
+                        <li><a href="#">Statuto</a></li>
+                        <li><a href="#">Organi</a></li>
+                        <li><a href="#">Mission</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Documenti</h4>
+                    <ul>
+                        <li><a href="#">CCNL</a></li>
+                        <li><a href="#">Notiziario</a></li>
+                        <li><a href="#">Circolari</a></li>
+                        <li><a href="#">Regolamenti</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section footer-contact">
+                    <h4>Contatti</h4>
+                    <p>📍 Sede Nazionale<br>Via dei Sindacati, 1 - Roma</p>
+                    <p>✉️ info@direts.it</p>
+                    <p>📞 06 12345678</p>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>© 2025 DIRETS - Tutti i diritti riservati • <a href="#">Accessibilità</a> • <a href="#">Privacy</a> • <a href="#">Cookie Policy</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu functionality
+        function toggleMobileMenu() {
+            const mobileNav = document.getElementById('mobile-nav');
+            mobileNav.classList.toggle('active');
+        }
+
+        function closeMobileMenu() {
+            const mobileNav = document.getElementById('mobile-nav');
+            mobileNav.classList.remove('active');
+        }
+
+        // Close mobile menu when clicking outside
+        document.addEventListener('click', function(event) {
+            const mobileNav = document.getElementById('mobile-nav');
+            const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+            
+            if (!mobileNav.contains(event.target) && !mobileMenuBtn.contains(event.target)) {
+                mobileNav.classList.remove('active');
+            }
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    e.preventDefault();
+                    const offsetTop = target.offsetTop - 80; // Account for fixed header
+                    window.scrollTo({
+                        top: offsetTop,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Add subtle animation on scroll (simplified)
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Initialize animations
+        document.addEventListener('DOMContentLoaded', function() {
+            const animatedElements = document.querySelectorAll('.news-card, .service-card, .event-item, .document-item');
+            
+            animatedElements.forEach(el => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(20px)';
+                el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                observer.observe(el);
+            });
+        });
+
+        // Header scroll effect
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('.header');
+            if (window.scrollY > 100) {
+                header.style.background = 'rgba(255, 255, 255, 0.95)';
+                header.style.backdropFilter = 'blur(10px)';
+            } else {
+                header.style.background = 'var(--white)';
+                header.style.backdropFilter = 'none';
+            }
+        });
+    </script>
+</body>
+</html>
